@@ -1,116 +1,113 @@
-/* --- Contact Page Specifics --- */
+/* --- 1. Container & Animation --- */
+.container { 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 100px 24px; 
+}
+
+/* --- 2. Typography --- */
 h1 {
   font-size: clamp(52px, 8vw, 120px);
   letter-spacing: -0.045em;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
   font-weight: 600;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 80px;
-  margin-top: 60px;
-  align-items: start; /* Ensures top alignment */
+  line-height: 1.1;
 }
 
 .subtitle {
-  max-width: 520px;
   color: var(--muted);
   font-size: 30px;
   line-height: 1.2;
   letter-spacing: -0.04em;
-  margin-top: 0;
+  margin-top: 0; /* Align with form top */
+  max-width: 480px;
 }
 
-.subtitle span {
-  font-weight: 600;
-  color: var(--text); 
+.subtitle span { font-weight: 600; color: var(--text); }
+.small { font-size: 13px; color: var(--muted); }
+
+/* --- 3. Grid Layouts --- */
+.grid, .newsletter {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  margin-top: 60px;
+  align-items: start;
 }
 
-.quote { display: flex; gap: 12px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 100px 0;
+}
+
+.image-card img {
+  width: 100%;
+  height: 530px;
+  object-fit: cover;
+  border-radius: 18px; /* Updated from 4px */
+}
+
+/* --- 4. Components --- */
+.quote { display: flex; align-items: center; gap: 12px; margin-top: 30px; }
 .avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
 
-.contact-meta { margin-top: 40px; font-size: 15px; }
-.contact-meta a { color: var(--text); text-decoration: none; border-bottom: 1px solid transparent; }
-.contact-meta a:hover { border-color: var(--text); }
+.contact-meta { margin-top: 60px; display: flex; flex-direction: column; gap: 8px; }
 
-/* --- Form Elements --- */
-form { display: flex; flex-direction: column; gap: 24px; }
-label { font-size: 14px; color: var(--muted); }
+/* --- 5. Form Elements --- */
+form { display: flex; flex-direction: column; gap: 28px; }
+
+label { 
+  font-size: 18px; 
+  text-transform: none; /* Sentence case */
+  letter-spacing: -0.040em;
+  line-height:1.5em; 
+  font-weight: 400; 
+  color: #999999; /* Updated color */
+}
 
 input, textarea {
   border: none;
   border-bottom: 1px solid var(--border);
   padding: 14px 4px;
   font-size: 16px;
-  font-family: inherit;
-  transition: 0.25s ease;
-}
-
-input:focus, textarea:focus {
+  background: transparent;
   outline: none;
-  border-color: var(--text);
-  transform: translateY(-1px);
+  transition: border-color 0.3s;
+  font-family: inherit;
 }
 
-textarea { min-height: 120px; }
+input:focus, textarea:focus { border-color: var(--text); }
 
 button {
   background: var(--text);
   color: #fff;
   border-radius: 999px;
   border: none;
-  padding: 14px 24px;
+  padding: 16px 40px;
   font-weight: 500;
+  font-size: 16px;
   cursor: pointer;
   width: fit-content;
-  transition: 0.2s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background 0.2s;
+  box-shadow: 0 0 0 rgba(0,0,0,0);
 }
 
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+button:hover { 
+  transform: translateY(-4px);
+  background: #111111; 
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
 }
 
-/* --- Desktop Grid Layouts --- */
-.image-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin: 80px 0;
-}
-
-.image-card img {
-  width: 100%;
-  height: 500px; 
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-.newsletter {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 80px;
-  padding: 100px 0;
-  border-top: 1px solid var(--border);
-  align-items: center;
-}
-
-/* --- THE STACKING FIX (Must be at the very bottom) --- */
 @media (max-width: 900px) {
-  .grid, 
-  .image-grid, 
-  .newsletter { 
-    grid-template-columns: 1fr; 
+  .grid, .newsletter, .image-grid { 
+    grid-template-columns: 1fr !important; 
     gap: 40px; 
+    margin: 60px 0;
   }
-
-  .image-card img {
-    height: 350px; /* Makes images look better on small screens */
-  }
-
-  .newsletter {
-    padding: 60px 0;
-  }
+  .image-card img { height: 400px; }
+  
+  /* Disable hover nudge on touch devices */
+  button:hover { transform: none; box-shadow: none; }
 }
